@@ -31,19 +31,18 @@ herdr/     → ~/.config/herdr/config.toml  Herdr terminal manager config
 ## Worktree Workflow
 
 The `m` fish function (`fish/.config/fish/functions/m.fish`) wraps worktrunk +
-herdr + Claude Code into four verbs:
+herdr + Claude Code or OpenCode into four verbs. It defaults to `claude`; set
+`M_HARNESS` per machine (for example, `set -U M_HARNESS opencode` in Fish) to
+choose another harness. You can also set `M_HARNESS=opencode` for one command.
 
 ```
-m start my-feature             # wt switch --create -x claude:
-                                #   creates worktree + branch, cds in,
-                                #   renames the herdr tab, launches claude
-m start my-feature -- "prompt" # same, but starts claude with an initial prompt
+m start my-feature             # create worktree + branch, enter it, rename tab,
+                                #   launch harness
+m start my-feature -- "prompt" # same, with an initial prompt
 m start <github-issue-url>     # worktree name derived from the issue title
                                 #   (e.g. https://github.com/OWNER/REPO/issues/2)
-m switch my-feature             # wt switch -x claude: switches to an existing
-                                #   worktree/branch, cds in, renames the herdr
-                                #   tab, launches claude
-m switch my-feature -- "prompt" # same, but starts claude with an initial prompt
+m switch my-feature            # switch worktree, enter it, launch harness
+m switch my-feature -- "prompt" # same, with an initial prompt
 m cleanup                      # wt remove (branch deleted if merged), then
                                 #   kills the herdr tab. Refuses a dirty tree.
 m cleanup --force              # remove even with uncommitted changes
@@ -283,6 +282,8 @@ Files that vary per machine are git-ignored and must be created locally:
 | `~/.gitconfig.local` | Machine-specific git settings (e.g., email) |
 | `~/.claude.json` | User-scoped MCP servers (see below), plus Claude Code's own caches and per-project history. Never stowed — it's mostly machine state |
 | `~/.config/nvim/lua/config/local.lua` | `return { disable_lsp = true }` opts a machine out of the `lang.*` LazyVim extras (java/json/typescript/php), so Mason never force-installs LSP servers. For boxes without npm/internet egress, e.g. production servers |
+
+Set `M_HARNESS` per machine to choose OpenCode instead of Claude Code for `m start` and `m switch` (e.g. `set -U M_HARNESS opencode` in Fish).
 
 ### Playwright MCP server
 
