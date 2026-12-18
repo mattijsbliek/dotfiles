@@ -23,7 +23,7 @@ warn() { echo -e "${YELLOW}[WARN]${NC} $*"; }
 error() { echo -e "${RED}[ERROR]${NC} $*"; }
 
 # --- Stow packages (directories under $DOTFILES_DIR) ---
-PACKAGES=(bash fish nvim git claude starship ghostty worktrunk herdr)
+PACKAGES=(bash fish nvim git claude agents starship ghostty worktrunk herdr)
 
 # --- Detect platform ---
 OS="$(uname -s)"
@@ -159,7 +159,7 @@ install_packages() {
 
     local missing=()
     # jq and yq back the "query structured data, don't grep it" rule in
-    # claude/.claude/CLAUDE.md, so agents can count on both being present.
+    # agents/.config/agents/AGENTS.md, so agents can count on both being present.
     for cmd in fish nvim git stow curl jq yq unzip; do
         if ! command -v "$cmd" &>/dev/null; then
             missing+=("$cmd")
@@ -475,6 +475,10 @@ backup_conflicts() {
 stow_packages() {
     info "Stowing dotfiles packages..."
     cd "$DOTFILES_DIR"
+    # Create the agents' home dirs first. If one is missing, stow folds it into
+    # a single symlink to agents/, and that CLI then writes its auth and
+    # session files into this repo.
+    mkdir -p "$HOME/.codex" "$HOME/.gemini"
     for pkg in "${PACKAGES[@]}"; do
         info "  Stowing: $pkg"
         stow -v --target="$HOME" --restow "$pkg" 2>&1 | grep -v "^$" || true
