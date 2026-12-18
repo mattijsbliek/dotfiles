@@ -103,4 +103,13 @@ Pick the CLI from the remote — `git remote get-url origin`:
 - **GitLab** (`gitlab.com` or self-hosted) → `glab`
 - **GitHub** (`github.com`) → `gh`
 
+## Servers
+`~/.ssh/config` is off-limits to you (secrets hook), so these are its host aliases. Connect with
+`ssh <alias>` — user, hostname and key are already in the config; don't guess IPs or users.
+
+- `webserver-prod`
+- `webserver-nixos`
+- `webserver-homelab`
+- `github-runners`
+
 @RTK.md
