@@ -14,7 +14,7 @@ The bootstrap script installs dependencies (fish, neovim, stow, starship, the `g
 
 ## Structure
 
-Nine stow packages, each mirroring the target directory structure under `$HOME`:
+Ten stow packages, each mirroring the target directory structure under `$HOME`:
 
 ```
 bash/      → ~/.bash_profile, ~/.bashrc   Sources secrets, execs fish for interactive sessions
@@ -22,6 +22,7 @@ fish/      → ~/.config/fish/              Shell config, aliases, functions
 nvim/      → ~/.config/nvim/              LazyVim-based Neovim config
 git/       → ~/.gitconfig, etc.           Git aliases, delta pager, SSH signing
 claude/    → ~/.claude/                   Claude Code settings, hooks, skills, rules
+agents/    → ~/.config/agents/AGENTS.md   Instructions shared by all agents, linked into ~/.codex, ~/.gemini
 starship/  → ~/.config/starship.toml      Prompt configuration
 ghostty/   → ~/.config/ghostty/           Terminal emulator config (macOS)
 worktrunk/ → ~/.config/worktrunk/         wt aliases + env-copy/tab-rename hooks
@@ -237,7 +238,7 @@ on macOS; on Linux the apt package is `fd-find` and installs the binary as
 `~/.local/bin/fd` to it — the command is `fd` on both platforms.
 
 `jq` and `yq` back the "query structured data, don't grep it" rule in
-`CLAUDE.md`, so both are core dependencies rather than optional extras — an
+`AGENTS.md`, so both are core dependencies rather than optional extras — an
 agent told to reach for a tool that isn't installed just falls back to guessing
 with `grep -A`. Note that Linux gets a *different* `yq`: Homebrew ships
 [mikefarah/yq](https://github.com/mikefarah/yq) (Go), Debian/Ubuntu ship
