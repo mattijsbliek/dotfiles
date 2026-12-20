@@ -24,3 +24,4 @@ against the source below and copy over what you want.
 | to-tickets | mattpocock/skills | skills/engineering/to-tickets/SKILL.md |
 | wayfinder | mattpocock/skills | skills/engineering/wayfinder/SKILL.md |
 | attach-github-assets | intercom/2x-skills | plugins/pr-tools/skills/attach-github-assets/SKILL.md |
+| humanizer | blader/humanizer | SKILL.md (v5.0.2, MIT; LICENSE copied alongside) |
